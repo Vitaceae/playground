@@ -1,0 +1,25 @@
+stages:
+  - format
+
+format-check:
+
+  stage: format
+
+  image: ubuntu:24.04
+
+  before_script:
+    - apt-get update
+    - apt-get install -y clang-format shfmt
+
+  script:
+
+    - |
+      find . \
+        \( -name "*.c" \
+        -o -name "*.cpp" \
+        -o -name "*.h" \
+        -o -name "*.hpp" \) \
+        -exec clang-format --dry-run --Werror {} \;
+
+    - |
+      shfmt -d $(find . -name "*.sh")

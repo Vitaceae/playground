@@ -1,0 +1,20 @@
+repos:
+- repo: local
+  hooks:
+  - id: clang-format
+    name: clang-format
+    language: system
+    entry: clang-format -i
+    files: \.(c|cpp|h|hpp)$
+
+  - id: shfmt
+    name: shfmt
+    language: system
+    entry: shfmt -w
+    files: \.sh$
+
+  - id: oelint
+    name: oelint-adv
+    language: system
+    entry: oelint-adv
+    files: \.(bb|bbappend|inc)$
