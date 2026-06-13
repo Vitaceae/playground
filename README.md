@@ -104,3 +104,35 @@ GitLab CI
     ↓
 PASS / FAIL
 ```
+
+## Verification
+
+手動修改 foo.cpp 後嘗試 commit
+
+```cpp
+int foo(void){
+return 0;
+}
+```
+
+pre-commit 回報錯誤
+
+```bash
+$ git commit -m "test"
+clang-format.............................................................Failed
+- hook id: clang-format
+- files were modified by this hook
+shfmt................................................(no files to check)Skipped
+oelint-adv...........................................(no files to check)Skipped
+```
+
+自動修正為
+
+```bash
+-int foo(void){
+-return 0;
++int foo(void)
++{
++    return 0;
+ }
+```
