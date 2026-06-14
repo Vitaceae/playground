@@ -1,5 +1,12 @@
 repos:
 
+- repo: https://github.com/cpp-linter/cpp-linter-hooks
+  rev: v1.5.0
+  hooks:
+    - id: clang-tidy
+      args: [--version=18, -p=build, -fix-errors]
+      files: \.(c|cpp|h|hpp)$
+
 - repo: https://github.com/astral-sh/ruff-pre-commit
   rev: v0.15.17
   hooks:
